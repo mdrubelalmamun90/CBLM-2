@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cblm-2 mcq</title>
+    <meta name="description" content="Personalized MCQ practice for Competency Based Learning Materials.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="background-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <main class="content-wrapper">
+            <header class="quiz-header">
+                <div class="header-top">
+                    <div class="level-indicator">
+                        <span class="level-label">Level</span>
+                        <span id="current-level-display">01</span>
+                    </div>
+                    <div class="progress-info">
+                        <span id="current-index">01</span>
+                        <span class="separator">/</span>
+                        <span id="total-questions">30</span>
+                    </div>
+                </div>
+                <h1 class="module-title">cblm-2 mcq</h1>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+                </div>
+            </header>
+
+            <section id="quiz-section" class="quiz-section">
+                <!-- Auth Screen -->
+                <div id="auth-screen" class="glass-card fade-in">
+                    <div class="icon-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-user-circle">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 8v4" />
+                            <path d="M12 16h.01" />
+                            <path d="M16 12c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4 4 1.8 4 4z" opacity="0" />
+                        </svg>
+                    </div>
+                    <div id="login-form-container">
+                        <h2>Welcome Back</h2>
+                        <p>Enter your details to track your progress.</p>
+                        <div class="auth-form">
+                            <div class="input-group">
+                                <input type="text" id="username" placeholder="Username" autocomplete="off">
+                            </div>
+                            <div class="input-group">
+                                <input type="password" id="password" placeholder="Password">
+                            </div>
+                            <button id="login-btn" class="primary-btn">Sign In</button>
+                            <p class="auth-toggle">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+                        </div>
+                    </div>
+                    <div id="signup-form-container" class="hidden">
+                        <h2>Create Account</h2>
+                        <p>Sign up to start your learning journey.</p>
+                        <div class="auth-form">
+                            <div class="input-group">
+                                <input type="text" id="signup-username" placeholder="Username" autocomplete="off">
+                            </div>
+                            <div class="input-group">
+                                <input type="password" id="signup-password" placeholder="Password">
+                            </div>
+                            <button id="signup-btn" class="primary-btn">Sign Up</button>
+                            <p class="auth-toggle">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div id="start-screen" class="glass-card fade-in">
+                    <div class="icon-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-graduation-cap">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                        </svg>
+                    </div>
+                    <h2>Ready to Master Inclusivity?</h2>
+                    <p>Test your knowledge on Competency Based Training & Assessment (CBT&A) environment and inclusive
+                        work practices.</p>
+                    <button id="start-btn" class="primary-btn">Start Quiz</button>
+                    <div class="meta-info">
+                        <span>160 Questions</span>
+                        <span class="dot"></span>
+                        <span>45-60 Minutes</span>
+                    </div>
+                </div>
+
+                <!-- Quiz Screen (Hidden by default) -->
+                <div id="quiz-screen" class="hidden">
+                    <div id="question-container" class="glass-card">
+                        <h2 id="question-text" class="question-text">Question content goes here?</h2>
+                        <div id="options-container" class="options-grid">
+                            <!-- Options will be injected here -->
+                        </div>
+                    </div>
+                    <div class="footer-actions">
+                        <button id="next-btn" class="secondary-btn hidden" disabled>Next Question</button>
+                    </div>
+                </div>
+
+                <!-- Result Screen (Hidden by default) -->
+                <div id="result-screen" class="glass-card hidden">
+                    <div class="result-header">
+                        <div id="score-circle" class="score-circle">
+                            <span id="final-score">0</span>
+                            <span class="score-percent">%</span>
+                        </div>
+                        <h2 id="result-title">Review Your Performance</h2>
+                        <p id="result-feedback">Great effort! Repetition is key to mastery.</p>
+                    </div>
+                    <div class="result-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Correct</span>
+                            <span id="stat-correct" class="stat-value correct">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Attempted</span>
+                            <span id="stat-total" class="stat-value">0</span>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button id="next-level-btn" class="primary-btn hidden">Next Level</button>
+                        <button id="skip-level-btn" class="secondary-btn">Skip Level</button>
+                        <button id="restart-btn" class="outline-btn">Practice Level Again</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
